@@ -1,0 +1,16 @@
+pyzeebe==4.0.0
+grpcio==1.62.0
+protobuf==4.25.3
+groq==0.9.0
+pandas==2.2.0
+numpy==1.26.4
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.27
+python-dotenv==1.0.1
+pyyaml==6.0.1
+requests==2.31.0
+loguru==0.7.2
+pytest==8.0.2
+pytest-asyncio==0.23.5
+jsonschema==4.21.1
+pydantic==2.6.3

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.10.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.2.0">
+  <bpmn:process id="AI_Tech_Support_Process" name="AI Tech Support Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Support Request Received">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Activity_Classify" />
+    <bpmn:serviceTask id="Activity_Classify" name="Classify Ticket">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="classify-ticket" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Category" name="Category?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Security</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Telecom</bpmn:outgoing>
+      <bpmn:outgoing>Flow_IT</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_Classify" targetRef="Gateway_Category" />
+    <bpmn:serviceTask id="Activity_AnalyzeSecurity" name="Analyze Security">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="analyze-security" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Security</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_Security" name="Security" sourceRef="Gateway_Category" targetRef="Activity_AnalyzeSecurity">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=category = "security"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="Activity_AnalyzeTelecom" name="Analyze Telecom">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="analyze-telecom" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Telecom</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_Telecom" name="Telecom" sourceRef="Gateway_Category" targetRef="Activity_AnalyzeTelecom">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=category = "telecom"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="Activity_AnalyzeIT" name="Analyze IT">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="analyze-it" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_IT</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_IT" name="IT" sourceRef="Gateway_Category" targetRef="Activity_AnalyzeIT">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=category = "it"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="Gateway_MergeAnalysis">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_AnalyzeSecurity" targetRef="Gateway_MergeAnalysis" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_AnalyzeTelecom" targetRef="Gateway_MergeAnalysis" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_AnalyzeIT" targetRef="Gateway_MergeAnalysis" />
+    <bpmn:serviceTask id="Activity_SearchKnowledge" name="Search Knowledge">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="search-knowledge" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_MergeAnalysis" targetRef="Activity_SearchKnowledge" />
+    <bpmn:serviceTask id="Activity_GenerateSolution" name="Generate Solution">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="generate-solution" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_SearchKnowledge" targetRef="Activity_GenerateSolution" />
+    <bpmn:exclusiveGateway id="Gateway_Confidence" name="Confidence?">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_HighConfidence</bpmn:outgoing>
+      <bpmn:outgoing>Flow_LowConfidence</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_GenerateSolution" targetRef="Gateway_Confidence" />
+    <bpmn:serviceTask id="Activity_SendSolution" name="Send Solution">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="send-solution" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_HighConfidence</bpmn:incoming>
+      <bpmn:incoming>Flow_EscalationFixed</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_HighConfidence" name="High (&gt;=0.8)" sourceRef="Gateway_Confidence" targetRef="Activity_SendSolution">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solution.confidence &gt;= 0.8</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:userTask id="Activity_HumanAgentReview" name="Human Agent Review">
+      <bpmn:extensionElements>
+        <zeebe:assignmentDefinition assignee="demo" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_LowConfidence</bpmn:incoming>
+      <bpmn:outgoing>Flow_EscalationFixed</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_LowConfidence" name="Low (&lt;0.8)" sourceRef="Gateway_Confidence" targetRef="Activity_HumanAgentReview">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=solution.confidence &lt; 0.8</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_EscalationFixed" sourceRef="Activity_HumanAgentReview" targetRef="Activity_SendSolution" />
+    <bpmn:serviceTask id="Activity_CollectFeedback" name="Collect Feedback">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="collect-feedback" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_SendSolution" targetRef="Activity_CollectFeedback" />
+    <bpmn:serviceTask id="Activity_UpdateKnowledge" name="Update Knowledge">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="update-knowledge" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_CollectFeedback" targetRef="Activity_UpdateKnowledge" />
+    <bpmn:endEvent id="EndEvent_1" name="Ticket Resolved">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_UpdateKnowledge" targetRef="EndEvent_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="AI_Tech_Support_Process">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="129" y="145" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0k3x0v5_di" bpmnElement="Activity_Classify">
+        <dc:Bounds x="240" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_18w11vx_di" bpmnElement="Gateway_Category" isMarkerVisible="true">
+        <dc:Bounds x="395" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="394" y="65" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1p4w9e5_di" bpmnElement="Activity_AnalyzeSecurity">
+        <dc:Bounds x="500" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0q8q4v5_di" bpmnElement="Activity_AnalyzeTelecom">
+        <dc:Bounds x="500" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0r9q4v5_di" bpmnElement="Activity_AnalyzeIT">
+        <dc:Bounds x="500" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0x8q4v5_di" bpmnElement="Gateway_MergeAnalysis" isMarkerVisible="true">
+        <dc:Bounds x="655" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0s8q4v5_di" bpmnElement="Activity_SearchKnowledge">
+        <dc:Bounds x="760" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0t8q4v5_di" bpmnElement="Activity_GenerateSolution">
+        <dc:Bounds x="920" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0u8q4v5_di" bpmnElement="Gateway_Confidence" isMarkerVisible="true">
+        <dc:Bounds x="1085" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1079" y="165" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0v8q4v5_di" bpmnElement="Activity_SendSolution">
+        <dc:Bounds x="1200" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0w8q4v5_di" bpmnElement="Activity_HumanAgentReview">
+        <dc:Bounds x="1200" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0x8q4v7_di" bpmnElement="Activity_CollectFeedback">
+        <dc:Bounds x="1360" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0y8q4v5_di" bpmnElement="Activity_UpdateKnowledge">
+        <dc:Bounds x="1520" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0z8q4v5_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="1682" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1661" y="245" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="240" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="340" y="120" />
+        <di:waypoint x="395" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Security_di" bpmnElement="Flow_Security">
+        <di:waypoint x="445" y="120" />
+        <di:waypoint x="500" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="453" y="102" width="41" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Telecom_di" bpmnElement="Flow_Telecom">
+        <di:waypoint x="420" y="145" />
+        <di:waypoint x="420" y="230" />
+        <di:waypoint x="500" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="429" y="213" width="42" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_IT_di" bpmnElement="Flow_IT">
+        <di:waypoint x="420" y="145" />
+        <di:waypoint x="420" y="340" />
+        <di:waypoint x="500" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="430" y="323" width="10" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="600" y="120" />
+        <di:waypoint x="680" y="120" />
+        <di:waypoint x="680" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="600" y="230" />
+        <di:waypoint x="655" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="600" y="340" />
+        <di:waypoint x="680" y="340" />
+        <di:waypoint x="680" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="705" y="220" />
+        <di:waypoint x="760" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="860" y="220" />
+        <di:waypoint x="920" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1020" y="220" />
+        <di:waypoint x="1085" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_HighConfidence_di" bpmnElement="Flow_HighConfidence">
+        <di:waypoint x="1135" y="220" />
+        <di:waypoint x="1200" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1137" y="202" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_LowConfidence_di" bpmnElement="Flow_LowConfidence">
+        <di:waypoint x="1110" y="245" />
+        <di:waypoint x="1110" y="340" />
+        <di:waypoint x="1200" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1123" y="323" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EscalationFixed_di" bpmnElement="Flow_EscalationFixed">
+        <di:waypoint x="1250" y="300" />
+        <di:waypoint x="1250" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1300" y="220" />
+        <di:waypoint x="1360" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1460" y="220" />
+        <di:waypoint x="1520" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1620" y="220" />
+        <di:waypoint x="1682" y="220" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

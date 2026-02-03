@@ -1,0 +1,207 @@
+[
+    {
+        "id": "TEL-001",
+        "title": "VoIP Call Quality (Jitter/Latency)",
+        "category": "telecom",
+        "subcategory": "quality",
+        "keywords": [
+            "voip",
+            "jitter",
+            "latency",
+            "choppy",
+            "quality"
+        ],
+        "problem": "Users reporting choppy audio and delays during VoIP calls.",
+        "solution": "1. Check bandwidth utilization on the edge router. 2. Verify QoS tagging (DSCP 46). 3. Test latency to the SIP provider. 4. Update firmware on affected IP phones.",
+        "estimated_time": "45 minutes",
+        "priority": "high",
+        "success_rate": 0.8,
+        "related_ids": [
+            "TEL-005"
+        ]
+    },
+    {
+        "id": "TEL-002",
+        "title": "SIP Trunk Registration Failure",
+        "category": "telecom",
+        "subcategory": "registration",
+        "keywords": [
+            "sip",
+            "trunk",
+            "registration",
+            "down",
+            "failure"
+        ],
+        "problem": "PBX cannot register with the ITSP, preventing calls.",
+        "solution": "1. Check if public IP has changed. 2. Verify SIP credentials on the PBX. 3. Check firewall for blocked ports (5060/5061). 4. Contact provider for status.",
+        "estimated_time": "30 minutes",
+        "priority": "critical",
+        "success_rate": 0.9,
+        "related_ids": [
+            "TEL-006"
+        ]
+    },
+    {
+        "id": "TEL-003",
+        "title": "Network Connectivity Issues",
+        "category": "telecom",
+        "subcategory": "connectivity",
+        "keywords": [
+            "network",
+            "internet",
+            "offline",
+            "connection"
+        ],
+        "problem": "A branch office reported that they are completely offline.",
+        "solution": "1. Confirm power to the router/ONT. 2. Perform a traceroute to identify the break. 3. Check local switch for link status. 4. Open a ticket with the ISP.",
+        "estimated_time": "60 minutes",
+        "priority": "critical",
+        "success_rate": 0.85,
+        "related_ids": [
+            "TEL-004"
+        ]
+    },
+    {
+        "id": "TEL-004",
+        "title": "WiFi Performance Issues",
+        "category": "telecom",
+        "subcategory": "wireless",
+        "keywords": [
+            "wifi",
+            "wireless",
+            "slow",
+            "signal",
+            "drop"
+        ],
+        "problem": "Users in the conference room experiencing weak WiFi signal.",
+        "solution": "1. Run a site survey/heat map. 2. Check for interference on 2.4/5GHz channels. 3. Adjust power levels on APs. 4. Relocate the nearest AP.",
+        "estimated_time": "90 minutes",
+        "priority": "medium",
+        "success_rate": 0.75,
+        "related_ids": [
+            "TEL-003"
+        ]
+    },
+    {
+        "id": "TEL-005",
+        "title": "Bandwidth Congestion",
+        "category": "telecom",
+        "subcategory": "utilization",
+        "keywords": [
+            "bandwidth",
+            "slow",
+            "congestion",
+            "upload",
+            "download"
+        ],
+        "problem": "Network performance is slow during peak hours.",
+        "solution": "1. Identify top talkers using NetFlow. 2. Verify if off-site backups are running during the day. 3. Apply bandwidth throttling for non-business apps. 4. Upgrade circuit.",
+        "estimated_time": "60 minutes",
+        "priority": "high",
+        "success_rate": 0.9,
+        "related_ids": [
+            "TEL-001"
+        ]
+    },
+    {
+        "id": "TEL-006",
+        "title": "PBX System Down",
+        "category": "telecom",
+        "subcategory": "infrastructure",
+        "keywords": [
+            "pbx",
+            "telephony",
+            "server",
+            "reboot",
+            "down"
+        ],
+        "problem": "The main telephony server is unresponsive.",
+        "solution": "1. Attempt to ping the PBX management IP. 2. Restart the telephony service. 3. Check VM logs for hardware failure. 4. Failover to secondary PBX nodes.",
+        "estimated_time": "45 minutes",
+        "priority": "critical",
+        "success_rate": 0.95,
+        "related_ids": [
+            "TEL-002"
+        ]
+    },
+    {
+        "id": "TEL-007",
+        "title": "Cannot Make Outbound Calls",
+        "category": "telecom",
+        "subcategory": "routing",
+        "keywords": [
+            "outbound",
+            "calls",
+            "dialing",
+            "external"
+        ],
+        "problem": "Users can dial internal extensions but cannot reach external numbers.",
+        "solution": "1. Check outbound dial patterns in the PBX. 2. Verify trunk capacity. 3. Review LCR (Least Cost Routing) tables. 4. Check for credit limits on SIP account.",
+        "estimated_time": "20 minutes",
+        "priority": "high",
+        "success_rate": 0.88,
+        "related_ids": [
+            "TEL-008"
+        ]
+    },
+    {
+        "id": "TEL-008",
+        "title": "Inbound Calls Not Routing",
+        "category": "telecom",
+        "subcategory": "routing",
+        "keywords": [
+            "inbound",
+            "incoming",
+            "routing",
+            "did"
+        ],
+        "problem": "External callers receive a 'busy' signal or number unavailable.",
+        "solution": "1. Check DID mappings. 2. Verify Inbound Route destinations (IVR/Queue). 3. Check for 'Do Not Disturb' on target destination. 4. Test from an external line.",
+        "estimated_time": "25 minutes",
+        "priority": "high",
+        "success_rate": 0.92,
+        "related_ids": [
+            "TEL-007"
+        ]
+    },
+    {
+        "id": "TEL-009",
+        "title": "Voicemail Not Working",
+        "category": "telecom",
+        "subcategory": "feature",
+        "keywords": [
+            "voicemail",
+            "vm",
+            "message",
+            "storage"
+        ],
+        "problem": "Users are unable to record or listen to their voicemails.",
+        "solution": "1. Check disk space on the voicemail server. 2. Verify permissions on the VM directory. 3. Restart the voicemail worker process. 4. Reset VM PIN.",
+        "estimated_time": "15 minutes",
+        "priority": "medium",
+        "success_rate": 0.98,
+        "related_ids": [
+            "TEL-010"
+        ]
+    },
+    {
+        "id": "TEL-010",
+        "title": "Network Port Configuration",
+        "category": "telecom",
+        "subcategory": "physical",
+        "keywords": [
+            "port",
+            "switch",
+            "vlan",
+            "patching"
+        ],
+        "problem": "New desk phone has no power or network.",
+        "solution": "1. Check if the port has PoE enabled. 2. Verify VLAN configuration (Voice VLAN). 3. Test patch cable. 4. Check the patch panel connection.",
+        "estimated_time": "20 minutes",
+        "priority": "medium",
+        "success_rate": 1.0,
+        "related_ids": [
+            "TEL-009"
+        ]
+    }
+]

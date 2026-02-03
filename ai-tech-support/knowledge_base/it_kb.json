@@ -1,0 +1,231 @@
+[
+  {
+    "id": "IT-001",
+    "title": "Printer Not Working",
+    "category": "it",
+    "subcategory": "hardware",
+    "keywords": [
+      "printer",
+      "printing",
+      "offline",
+      "jam"
+    ],
+    "problem": "User cannot print documents to the shared office printer.",
+    "solution": "1. Check if printer is online and has paper. 2. Clear any paper jams. 3. Restart the print spooler service on the user's PC. 4. Reinstall printer drivers.",
+    "estimated_time": "15 minutes",
+    "priority": "medium",
+    "success_rate": 0.95,
+    "related_ids": [
+      "IT-010"
+    ]
+  },
+  {
+    "id": "IT-002",
+    "title": "Email Issues",
+    "category": "it",
+    "subcategory": "software",
+    "keywords": [
+      "email",
+      "outlook",
+      "receive",
+      "send",
+      "sync"
+    ],
+    "problem": "Outlook is not syncing new emails for the user.",
+    "solution": "1. Verify internet connection. 2. Check if Outlook is in 'Work Offline' mode. 3. Repair the Outlook profile. 4. Increase mailbox storage limit if full.",
+    "estimated_time": "20 minutes",
+    "priority": "high",
+    "success_rate": 0.9,
+    "related_ids": [
+      "IT-006"
+    ]
+  },
+  {
+    "id": "IT-003",
+    "title": "Software Installation Problems",
+    "category": "it",
+    "subcategory": "software",
+    "keywords": [
+      "install",
+      "setup",
+      "software",
+      "error",
+      "admin"
+    ],
+    "problem": "User lacks administrator rights to install required software.",
+    "solution": "1. Verify if the software is approved for use. 2. Elevate user privileges temporarily or use admin credentials. 3. Push software via SCCM/Intune. 4. Verify license key.",
+    "estimated_time": "10 minutes",
+    "priority": "low",
+    "success_rate": 0.98,
+    "related_ids": [
+      "IT-009"
+    ]
+  },
+  {
+    "id": "IT-004",
+    "title": "Slow Computer Performance",
+    "category": "it",
+    "subcategory": "hardware",
+    "keywords": [
+      "slow",
+      "performance",
+      "lag",
+      "reboot",
+      "ram"
+    ],
+    "problem": "Workstation is very slow and apps take a long time to open.",
+    "solution": "1. Check for high CPU/RAM usage in Task Manager. 2. Clear temporary files and browser cache. 3. Update all drivers and Windows. 4. Suggest SSD upgrade if using HDD.",
+    "estimated_time": "40 minutes",
+    "priority": "low",
+    "success_rate": 0.85,
+    "related_ids": [
+      "IT-005"
+    ]
+  },
+  {
+    "id": "IT-005",
+    "title": "Blue Screen/System Crashes",
+    "category": "it",
+    "subcategory": "hardware",
+    "keywords": [
+      "bsod",
+      "crash",
+      "reboot",
+      "blue screen",
+      "error"
+    ],
+    "problem": "Computer randomly displays a blue screen and restarts.",
+    "solution": "1. Analyze the dump files using BlueScreenView. 2. Run a memory diagnostic test. 3. Uninstall recently added drivers. 4. Check for overheating issues.",
+    "estimated_time": "60 minutes",
+    "priority": "high",
+    "success_rate": 0.75,
+    "related_ids": [
+      "IT-004"
+    ]
+  },
+  {
+    "id": "IT-006",
+    "title": "Account Access Issues",
+    "category": "it",
+    "subcategory": "access",
+    "keywords": [
+      "login",
+      "access",
+      "account",
+      "denied"
+    ],
+    "problem": "User cannot log into a specific local application.",
+    "solution": "1. Confirm user is on the corporate network. 2. Verify account status in the application database. 3. Reset local app password. 4. Reinstall client software.",
+    "estimated_time": "15 minutes",
+    "priority": "medium",
+    "success_rate": 0.92,
+    "related_ids": [
+      "IT-002"
+    ]
+  },
+  {
+    "id": "IT-007",
+    "title": "File/Folder Permissions",
+    "category": "it",
+    "subcategory": "access",
+    "keywords": [
+      "permissions",
+      "file",
+      "folder",
+      "share",
+      "drive"
+    ],
+    "problem": "User is getting 'Access Denied' when opening a shared drive folder.",
+    "solution": "1. Identify the specific folder path. 2. Check NTFS and Share permissions. 3. Add user to the required security group. 4. Have user log off and back on.",
+    "estimated_time": "10 minutes",
+    "priority": "medium",
+    "success_rate": 1.0,
+    "related_ids": [
+      "IT-008"
+    ]
+  },
+  {
+    "id": "IT-008",
+    "title": "Backup/Restore Issues",
+    "category": "it",
+    "subcategory": "data",
+    "keywords": [
+      "backup",
+      "restore",
+      "data",
+      "missing",
+      "recover"
+    ],
+    "problem": "User deleted a file and needs it restored from backup.",
+    "solution": "1. Check 'Previous Versions' / VSS on the server. 2. Search backup software (e.g., Veeam) for the file. 3. Restore to original or alternate location. 4. Verify file integrity.",
+    "estimated_time": "25 minutes",
+    "priority": "medium",
+    "success_rate": 0.95,
+    "related_ids": [
+      "IT-007"
+    ]
+  },
+  {
+    "id": "IT-009",
+    "title": "Software License Problems",
+    "category": "it",
+    "subcategory": "software",
+    "keywords": [
+      "license",
+      "activation",
+      "key",
+      "expired"
+    ],
+    "problem": "Microsoft Office is showing 'Product Unlicensed' error.",
+    "solution": "1. Check internet connection for activation. 2. Verify user has the correct O365 license assigned. 3. Run the Office activation troubleshooter. 4. Reactivate via command line.",
+    "estimated_time": "15 minutes",
+    "priority": "medium",
+    "success_rate": 0.9,
+    "related_ids": [
+      "IT-003"
+    ]
+  },
+  {
+    "id": "IT-010",
+    "title": "Hardware Failure",
+    "category": "it",
+    "subcategory": "hardware",
+    "keywords": [
+      "keyboard",
+      "mouse",
+      "monitor",
+      "broken",
+      "battery"
+    ],
+    "problem": "User's laptop keyboard is missing several keys or not responding.",
+    "solution": "1. Connect an external keyboard as a temp fix. 2. Order a replacement keyboard/laptop. 3. Backup user data for migration. 4. Swap hardware when available.",
+    "estimated_time": "30 minutes",
+    "priority": "medium",
+    "success_rate": 0.8,
+    "related_ids": [
+      "IT-001"
+    ]
+  },
+  {
+    "id": "NEW-445191",
+    "title": null,
+    "category": "it",
+    "problem": null,
+    "solution": "Respond to the user requesting more details about the issue, including specific error messages, affected systems, or recent changes.\nProvide guidance on what information is needed to proceed with resolving the issue, such as logs, screenshots, or system details.\nSet a follow-up task to review the additional information provided by the user and adjust the priority and urgency accordingly.",
+    "estimated_time": "15 minutes",
+    "priority": "medium",
+    "success_rate": 1.0,
+    "keywords": []
+  },
+  {
+    "id": "NEW-4C36B0",
+    "title": null,
+    "category": "it",
+    "problem": null,
+    "solution": "Run hardware diagnostic tests to identify any issues with server hardware and peripheral devices.\nCheck for loose connections or physical damage to hardware components.\nConsult hardware documentation or vendor support for guidance on resolving identified issues.",
+    "estimated_time": "45 minutes",
+    "priority": "medium",
+    "success_rate": 1.0,
+    "keywords": []
+  }
+]

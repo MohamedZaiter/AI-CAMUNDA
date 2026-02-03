@@ -1,0 +1,249 @@
+[
+  {
+    "id": "SEC-001",
+    "title": "VPN Authentication Failure",
+    "category": "security",
+    "subcategory": "authentication",
+    "keywords": [
+      "vpn",
+      "connection",
+      "login",
+      "failure"
+    ],
+    "problem": "User unable to connect to the corporate VPN due to authentication errors.",
+    "solution": "1. Verify global VPN status. 2. Ask user to check internet connectivity. 3. Reset user password if expired. 4. Verify 2FA/MFA token is synced.",
+    "estimated_time": "15 minutes",
+    "priority": "high",
+    "success_rate": 0.9,
+    "related_ids": [
+      "SEC-009"
+    ]
+  },
+  {
+    "id": "SEC-002",
+    "title": "Multi-Factor Authentication Issues",
+    "category": "security",
+    "subcategory": "authentication",
+    "keywords": [
+      "mfa",
+      "2fa",
+      "code",
+      "duo",
+      "okta"
+    ],
+    "problem": "User is not receiving the MFA push notification or code.",
+    "solution": "1. Check if user device has internet. 2. Verify device time settings (must be auto). 3. Regenerate bypass code for temporary access. 4. Re-enroll device if necessary.",
+    "estimated_time": "20 minutes",
+    "priority": "high",
+    "success_rate": 0.85,
+    "related_ids": [
+      "SEC-001"
+    ]
+  },
+  {
+    "id": "SEC-003",
+    "title": "Account Lockout",
+    "category": "security",
+    "subcategory": "access_control",
+    "keywords": [
+      "lockout",
+      "locked",
+      "active directory",
+      "ad"
+    ],
+    "problem": "User account is locked after multiple failed login attempts.",
+    "solution": "1. Locate user in Active Directory. 2. Check for the source of lockouts (e.g., old password in mobile device). 3. Unlock account. 4. Monitor for repeat lockouts.",
+    "estimated_time": "10 minutes",
+    "priority": "medium",
+    "success_rate": 0.95,
+    "related_ids": [
+      "SEC-007"
+    ]
+  },
+  {
+    "id": "SEC-004",
+    "title": "Phishing/Suspicious Email",
+    "category": "security",
+    "subcategory": "incident_response",
+    "keywords": [
+      "phishing",
+      "suspicious",
+      "spam",
+      "email"
+    ],
+    "problem": "User reported a suspicious email asking for credentials.",
+    "solution": "1. Quarantine the email in the mail server. 2. Analyze headers and links. 3. Check if any users clicked the link. 4. Trigger password reset for affected users.",
+    "estimated_time": "30 minutes",
+    "priority": "critical",
+    "success_rate": 0.8,
+    "related_ids": [
+      "SEC-006"
+    ]
+  },
+  {
+    "id": "SEC-005",
+    "title": "Malware/Virus Detection",
+    "category": "security",
+    "subcategory": "malware",
+    "keywords": [
+      "virus",
+      "malware",
+      "infection",
+      "alert"
+    ],
+    "problem": "Endpoint protection flagged a potential treat on a workstation.",
+    "solution": "1. Isolate the workstation from the network. 2. Run a full scan using EDR tool. 3. Review the threat logs. 4. Reimage the machine if infection is persistent.",
+    "estimated_time": "60 minutes",
+    "priority": "critical",
+    "success_rate": 0.75,
+    "related_ids": [
+      "SEC-004"
+    ]
+  },
+  {
+    "id": "SEC-006",
+    "title": "Data Breach/Unauthorized Access",
+    "category": "security",
+    "subcategory": "breach",
+    "keywords": [
+      "breach",
+      "unauthorized",
+      "leak",
+      "access"
+    ],
+    "problem": "Alert triggered for unusual data egress from a sensitive database.",
+    "solution": "1. Disable the compromised account immediately. 2. Change database credentials. 3. Review audit logs for data exported. 4. Report to compliance officer.",
+    "estimated_time": "120 minutes",
+    "priority": "critical",
+    "success_rate": 0.7,
+    "related_ids": [
+      "SEC-010"
+    ]
+  },
+  {
+    "id": "SEC-007",
+    "title": "SSL/TLS Certificate Expired",
+    "category": "security",
+    "subcategory": "infrastructure",
+    "keywords": [
+      "ssl",
+      "tls",
+      "certificate",
+      "expired",
+      "https"
+    ],
+    "problem": "Web portal showing 'Your connection is not private' error.",
+    "solution": "1. Identify the expired certificate. 2. Renew certificate through CA. 3. Install new certificate on the web server. 4. Restart web service.",
+    "estimated_time": "45 minutes",
+    "priority": "high",
+    "success_rate": 0.98,
+    "related_ids": [
+      "SEC-008"
+    ]
+  },
+  {
+    "id": "SEC-008",
+    "title": "Firewall Access Request",
+    "category": "security",
+    "subcategory": "network_security",
+    "keywords": [
+      "firewall",
+      "port",
+      "access",
+      "request",
+      "rule"
+    ],
+    "problem": "Developer needs port 8080 opened for a new application.",
+    "solution": "1. Review the security justification. 2. Determine source and destination IPs. 3. Create a temporary firewall rule. 4. Validate connection.",
+    "estimated_time": "30 minutes",
+    "priority": "medium",
+    "success_rate": 0.9,
+    "related_ids": [
+      "SEC-007"
+    ]
+  },
+  {
+    "id": "SEC-009",
+    "title": "Password Reset",
+    "category": "security",
+    "subcategory": "access_control",
+    "keywords": [
+      "password",
+      "reset",
+      "forgot",
+      "change"
+    ],
+    "problem": "User forgot their domain password.",
+    "solution": "1. Verify user identity via HR portal. 2. Reset password in AD. 3. Force password change on next login. 4. Instruct user on password policy.",
+    "estimated_time": "5 minutes",
+    "priority": "low",
+    "success_rate": 1.0,
+    "related_ids": [
+      "SEC-003"
+    ]
+  },
+  {
+    "id": "SEC-010",
+    "title": "Security Audit/Compliance",
+    "category": "security",
+    "subcategory": "compliance",
+    "keywords": [
+      "audit",
+      "compliance",
+      "report",
+      "check"
+    ],
+    "problem": "Automated scan shows several servers with missing patches.",
+    "solution": "1. List all non-compliant servers. 2. Schedule a maintenance window. 3. Push critical security updates. 4. Re-run compliance scan.",
+    "estimated_time": "240 minutes",
+    "priority": "medium",
+    "success_rate": 0.85,
+    "related_ids": [
+      "SEC-006"
+    ]
+  },
+  {
+    "id": "NEW-2DD644",
+    "title": "VPN Access Denied",
+    "category": "security",
+    "problem": "I am unable to login to the VPN. It says my password expired, but I just changed it yesterday. This is urgent as I have a client meeting.",
+    "solution": "Verify the user's password expiration status to confirm if the password has indeed expired or if there's a sync delay.\nCheck the authentication server logs for any errors related to the user's authentication attempts.\nForce a password sync if necessary to ensure the latest password is used for authentication.\nTest VPN access with alternative credentials to isolate the issue to the user's account or credentials.\nIf necessary, perform a password reset for the user as per SEC-009 knowledge base article.\nVerify if the user's account is locked out due to multiple failed login attempts as per SEC-003 knowledge base article.",
+    "estimated_time": "45 minutes",
+    "priority": "high",
+    "success_rate": 1.0,
+    "keywords": []
+  },
+  {
+    "id": "NEW-2B178E",
+    "title": "VPN Access Denied",
+    "category": "security",
+    "problem": "I am unable to login to the VPN. It says my password expired, but I just changed it yesterday. This is urgent as I have a client meeting.",
+    "solution": "Verify the user's current password expiration status and synchronize it with the authentication system to ensure accuracy.\nCheck the VPN service logs for any authentication errors that may indicate why the user's password is being reported as expired.\nIf necessary, reset the user's VPN password to ensure it matches the current authentication credentials.\nInvestigate if similar VPN access issues are affecting other users to identify any broader system problems.",
+    "estimated_time": "45 minutes",
+    "priority": "high",
+    "success_rate": 1.0,
+    "keywords": []
+  },
+  {
+    "id": "NEW-F257B4",
+    "title": "VPN Access Denied",
+    "category": "security",
+    "problem": "I am unable to login to the VPN. It says my password expired, but I just changed it yesterday. This is urgent as I have a client meeting.",
+    "solution": "Verify the user's credentials and account status to ensure there are no authentication issues.\nCheck the VPN service configuration and logs to identify any potential problems.\nInvestigate possible synchronization issues between authentication systems that may be causing the password expiration error.\nIf necessary, reset the user's VPN password or account to resolve the issue.",
+    "estimated_time": "45 minutes",
+    "priority": "high",
+    "success_rate": 1.0,
+    "keywords": []
+  },
+  {
+    "id": "NEW-22EDF6",
+    "title": "VPN Access Denied",
+    "category": "security",
+    "problem": "I am unable to login to the VPN. It says my password expired, but I just changed it yesterday. This is urgent as I have a client meeting.",
+    "solution": "Verify the user's password sync status across all systems to ensure the recent password change is reflected.\nCheck the VPN service status and review any recent changes that might affect authentication.\nReset the user's VPN password to ensure the latest credentials are used.\nInvestigate potential authentication server issues that could be causing a sync delay.\nConfirm with the user that their password was changed correctly and that they are using the correct credentials.",
+    "estimated_time": "45 minutes",
+    "priority": "high",
+    "success_rate": 1.0,
+    "keywords": []
+  }
+]

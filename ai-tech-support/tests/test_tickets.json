@@ -1,0 +1,26 @@
+[
+    {
+        "ticketId": "TEST-SEC-001",
+        "subject": "Suspicious Email Received",
+        "description": "I received an email claiming to be from IT asking for my password. The sender address looks weird and there is a link to verify my account. Please check if this is a phishing attempt.",
+        "userEmail": "user1@example.com",
+        "expected_category": "security",
+        "expected_priority": "high"
+    },
+    {
+        "ticketId": "TEST-TEL-001",
+        "subject": "VoIP Calls Dropping",
+        "description": "Our phone calls keep dropping after exactly 3 minutes. This is happening for everyone in the marketing department. We are using Polycom phones connected to the main office network.",
+        "userEmail": "user2@example.com",
+        "expected_category": "telecom",
+        "expected_priority": "critical"
+    },
+    {
+        "ticketId": "TEST-IT-001",
+        "subject": "Cannot Print",
+        "description": "I am trying to print the quarterly report but the printer shows as offline in my system. I checked the printer and it's turned on, but I can't reach it from my computer.",
+        "userEmail": "user3@example.com",
+        "expected_category": "it",
+        "expected_priority": "medium"
+    }
+]
